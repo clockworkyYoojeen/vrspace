@@ -62,10 +62,6 @@ renderer.setAnimationLoop(() => {
     renderer.render(scene, camera);
 });
 
-renderer.setAnimationLoop(() => {
-  renderer.render(scene, camera);
-});
-
 // Диагностика
 console.log('XR enabled:', renderer.xr.enabled);
 console.log('XR is presenting:', renderer.xr.isPresenting);
