@@ -47,8 +47,8 @@ const tubeGeo = new THREE.TubeGeometry(spline, 222, 0.65, 16, true);
 // create edges geometry from the spline
 const edges = new THREE.EdgesGeometry(tubeGeo, 0.2);
 const lineMat = new THREE.LineBasicMaterial({ color: 0xff0000 });
-const tubeLines = new THREE.LineSegments(edges, lineMat);
-scene.add(tubeLines);
+// const tubeLines = new THREE.LineSegments(edges, lineMat);
+// scene.add(tubeLines);
 
 const mesh = new THREE.Mesh( geometry, material );
 mesh.position.set(0, 1, -1);
