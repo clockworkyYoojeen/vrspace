@@ -10,7 +10,7 @@ const h = window.innerHeight;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x000000, 0.02);
 const camera = new THREE.PerspectiveCamera(75, w / h, 0.1, 100);
-camera.position.set(0, 2, 5);
+camera.position.set(0, 1, 5);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(w, h);
 renderer.xr.enabled = true; // ОБЯЗАТЕЛЬНО для VR
@@ -60,6 +60,24 @@ scene.add(hemiSphereLight);
 
 renderer.setAnimationLoop(() => {
     renderer.render(scene, camera);
+});
+
+renderer.setAnimationLoop(() => {
+  renderer.render(scene, camera);
+});
+
+// Диагностика
+console.log('XR enabled:', renderer.xr.enabled);
+console.log('XR is presenting:', renderer.xr.isPresenting);
+console.log('Scene children:', scene.children.length);
+console.log('Tube triangles:', tubeGeo.index.count / 3);
+console.log('Edges vertices:', edges.attributes.position.count);
+
+renderer.xr.addEventListener('sessionstart', () => {
+  console.log('✅ VR session started');
+});
+renderer.xr.addEventListener('sessionend', () => {
+  console.log('❌ VR session ended');
 });
 
 
